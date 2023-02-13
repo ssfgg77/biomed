@@ -2,7 +2,7 @@ from flask import Flask, render_template, request, redirect, url_for
 from flask_sqlalchemy import SQLAlchemy
 
 app = Flask(__name__)
-app.config['SQLALCHEMY_DATABASE_URI'] = 'mysql+pymysql://dbuser:MySQL707@127.0.0.1/biomed'
+app.config['SQLALCHEMY_DATABASE_URI'] = 'mysql+pymysql://dbworker:MySQL707@127.0.0.1/biomed'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
 
@@ -25,6 +25,7 @@ class User(db.Model):
 
     def __repr__(self):
         return '<User %r>' % self.username
+
 with app.app_context():
     db.create_all()
 
