@@ -1,44 +1,9 @@
-from flask import Flask, render_template, request, redirect, url_for
-from flask_sqlalchemy import SQLAlchemy
-
+from flask import Flask
 app = Flask(__name__)
-app.config['SQLALCHEMY_DATABASE_URI'] = 'mysql+pymysql://dbworker:MySQL707@localhost/biomed'
-app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
-
-
-db = SQLAlchemy(app)
-
-def init_db():
-    db.create_all()
-
-@app.before_first_request
-def setup():
-    with app.app_context():
-        init_db()
-
-class User(db.Model):
-    __tablename__ = 'user'
-    id = db.Column(db.Integer, primary_key=True)
-    username = db.Column(db.String(80), unique=True, nullable=False)
-    password = db.Column(db.String(80), nullable=False)
-
-    def __repr__(self):
-        return '<User %r>' % self.username
-
-with app.app_context():
-    db.create_all()
-
-@app.route("/", methods=["GET", "POST"])
-def login():
-    if request.method == "POST":
-        username = request.form["username"]
-        password = request.form["password"]
-        user = User.query.filter_by(username=username, password=password).first()
-        if user:
-             return "You have logged in."
-        else:
-            return "Incorrect username or password. Please try again."
+@app.route("/")
+def index():
+ return "Hello, World!"
 
 if __name__ == "__main__":
     app.run(debug=True)
