@@ -36,11 +36,11 @@ def login():
         password = request.form["password"]
         user = User.query.filter_by(username=username, password=password).first()
         if user:
-            return redirect(url_for("welcome", username=username))
+            return redirect(url_for("/welcome", username=username))
         else:
             return "Incorrect username or password. Please try again."
 #    return render_template("login.html")
-
+     return redirect(url_for("index"))
 @app.route("/welcome/<username>")
 def welcome(username):
     return "Welcome, " + username
