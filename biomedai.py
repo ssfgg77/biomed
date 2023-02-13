@@ -29,11 +29,7 @@ class User(db.Model):
 with app.app_context():
     db.create_all()
 
-@app.route("/")
-def index():
-    return render_template("index.html")
-
-@app.route("/login", methods=["GET", "POST"])
+@app.route("/", methods=["GET", "POST"])
 def login():
     if request.method == "POST":
         username = request.form["username"]
@@ -43,7 +39,7 @@ def login():
             return redirect(url_for("welcome", username=username))
         else:
             return "Incorrect username or password. Please try again."
-    return render_template("login.html")
+#    return render_template("login.html")
 
 @app.route("/welcome/<username>")
 def welcome(username):
