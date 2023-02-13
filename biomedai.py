@@ -14,9 +14,8 @@ def init_db():
 
 @app.before_first_request
 def setup():
-    ctx = app.app_context()
-    ctx.push()
-    init_db()
+    with app.app_context():
+        init_db()
 
 class User(db.Model):
     __tablename__ = 'user'
@@ -26,8 +25,8 @@ class User(db.Model):
 
     def __repr__(self):
         return '<User %r>' % self.username
-
-db.create_all()
+with app.app_context():
+    db.create_all()
 
 @app.route("/")
 def index():
