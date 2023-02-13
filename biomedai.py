@@ -7,6 +7,13 @@ app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
 db = SQLAlchemy(app)
 
+def init_db():
+    db.create_all()
+
+@app.before_first_request
+def setup():
+    init_db()
+
 class User(db.Model):
     __tablename__ = 'user'
     id = db.Column(db.Integer, primary_key=True)
