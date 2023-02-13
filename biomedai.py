@@ -5,14 +5,17 @@ app = Flask(__name__)
 app.config['SQLALCHEMY_DATABASE_URI'] = 'mysql+pymysql://root:MySQL707@localhost/biomed'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
+
+
 db = SQLAlchemy(app)
 
-with app.app_context():
-    def init_db():
-        db.create_all()
+def init_db():
+    db.create_all()
 
 @app.before_first_request
 def setup():
+    ctx = app.app_context()
+    ctx.push()
     init_db()
 
 class User(db.Model):
